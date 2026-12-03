@@ -1,10 +1,10 @@
-{% props inputs, withTime = false, presets = null, timezone = null, submitOnApply = false, fieldId = null, required = false, disabled = false, invalid = false, min = null, max = null, allowedDates = null, periodButtons = false, testid = 'ux-datetime' %}
+{% props inputs, withTime = false, presets = null, timezone = null, submitOnApply = false, placeholder = null, fieldId = null, required = false, disabled = false, invalid = false, min = null, max = null, allowedDates = null, periodButtons = false, testid = 'ux-datetime' %}
 
 {%- set controller = 'fluffydiscord--ux-datetime--picker' -%}
 {%- set isRange = inputs|length > 1 -%}
 {%- set hasPeriodButtons = isRange and periodButtons -%}
 {%- set popoverId = (fieldId ?? testid) ~ '-popover' -%}
-{%- set singlePlaceholder = withTime ? 'placeholder.datetime' : 'placeholder.date' -%}
+{%- set singlePlaceholder = placeholder ?? (withTime ? 'placeholder.datetime' : 'placeholder.date')|trans({}, 'ux_datetime') -%}
 {%- set allowedDatesAttribute = allowedDates is null ? {} : {('data-' ~ controller ~ '-allowed-dates-value'): allowedDates|json_encode} -%}
 
 <div {{ attributes.defaults({
@@ -52,7 +52,7 @@
                        aria-haspopup="dialog"
                        aria-expanded="false"
                        aria-controls="{{ popoverId }}"
-                       placeholder="{{ (isRange ? (loop.first ? 'from' : 'to') : singlePlaceholder)|trans({}, 'ux_datetime') }}"
+                       placeholder="{{ isRange ? (loop.first ? 'from' : 'to')|trans({}, 'ux_datetime') : singlePlaceholder }}"
                        data-invalid-message="{{ 'invalid.date'|trans({}, 'ux_datetime') }}"
                        data-unavailable-message="{{ 'invalid.unavailable'|trans({}, 'ux_datetime') }}"
                        data-{{ controller }}-target="field"

@@ -2,9 +2,14 @@
     {%- set ux_datetime_form_attr = attr.form is defined ? {form: attr.form} : {} -%}
     {%- set ux_datetime_inputs = ux_datetime.inputs|map(input => input|merge({attr: ux_datetime_form_attr|merge(input.attr ?? {})})) -%}
     {%- set ux_datetime_class = attr.class is defined ? {class: attr.class} : {} -%}
+    {%- set ux_datetime_placeholder = attr.placeholder ?? null -%}
+    {%- if ux_datetime_placeholder is not null and translation_domain is not same as(false) -%}
+        {%- set ux_datetime_placeholder = ux_datetime_placeholder|trans(attr_translation_parameters, translation_domain) -%}
+    {%- endif -%}
     {%- if ux_datetime.mode is same as('time') -%}
         <twig:UxDatetime:Time
             input="{{ ux_datetime_inputs|first }}"
+            placeholder="{{ ux_datetime_placeholder }}"
             fieldId="{{ id }}"
             required="{{ required }}"
             disabled="{{ disabled }}"
@@ -21,6 +26,7 @@
             presets="{{ ux_datetime.presets }}"
             timezone="{{ ux_datetime.timezone }}"
             submitOnApply="{{ ux_datetime.submit_on_apply ?? false }}"
+            placeholder="{{ ux_datetime_placeholder }}"
             fieldId="{{ id }}"
             required="{{ required }}"
             disabled="{{ disabled }}"

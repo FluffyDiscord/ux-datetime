@@ -164,7 +164,7 @@ class PickerFormTest extends WebTestCase
             ->createNamedBuilder('filter')
             ->add('date', DatePickerType::class, [
                 'input' => 'string',
-                'attr' => ['class' => 'w-40'],
+                'attr' => ['class' => 'w-40', 'placeholder' => '3. 12. 2027'],
                 'input_attr' => ['data-model' => 'on(change)|date'],
                 'submit_on_apply' => true,
                 'allowed_dates' => static fn (): array => ['2026-11-05', new \DateTimeImmutable('2026-11-03')],
@@ -176,7 +176,7 @@ class PickerFormTest extends WebTestCase
             ])
             ->add('time', TimePickerType::class, [
                 'input' => 'string',
-                'attr' => ['class' => 'w-24'],
+                'attr' => ['class' => 'w-24', 'placeholder' => '9:00'],
                 'input_attr' => ['data-model' => 'time'],
             ])
             ->getForm();
@@ -188,6 +188,7 @@ class PickerFormTest extends WebTestCase
 
         $date = $crawler->filter('[data-testid="filter_date"]');
         self::assertSame('ux-datetime w-40', $date->attr('class'));
+        self::assertSame('3. 12. 2027', $date->filter('#filter_date')->attr('placeholder'));
         self::assertSame('on(change)|date', $date->filter('input[type="hidden"]')->attr('data-model'));
         self::assertSame('true', $date->attr(self::PICKER_VALUE_PREFIX . 'submit-on-apply-value'));
         self::assertSame('["2026-11-03","2026-11-05"]', $date->attr(self::PICKER_VALUE_PREFIX . 'allowed-dates-value'));
@@ -205,6 +206,7 @@ class PickerFormTest extends WebTestCase
 
         $time = $crawler->filter('[data-testid="filter_time"]');
         self::assertSame('ux-datetime w-24', $time->attr('class'));
+        self::assertSame('9:00', $time->filter('#filter_time')->attr('placeholder'));
         self::assertSame('time', $time->filter('input[type="hidden"]')->attr('data-model'));
     }
 

@@ -1,4 +1,4 @@
-{% props input, stepMinutes = 15, fieldId = null, required = false, disabled = false, invalid = false, min = null, max = null, testid = 'ux-datetime' %}
+{% props input, stepMinutes = 15, placeholder = null, fieldId = null, required = false, disabled = false, invalid = false, min = null, max = null, testid = 'ux-datetime' %}
 
 {%- set controller = 'fluffydiscord--ux-datetime--time' -%}
 
@@ -23,7 +23,7 @@
                    {%- if required %} required{% endif %}
                    {%- if disabled %} disabled{% endif %}
                    aria-invalid="{{ invalid ? 'true' : 'false' }}"
-                   placeholder="{{ 'placeholder.time'|trans({}, 'ux_datetime') }}"
+                   placeholder="{{ placeholder ?? 'placeholder.time'|trans({}, 'ux_datetime') }}"
                    data-invalid-message="{{ 'invalid.time'|trans({}, 'ux_datetime') }}"
                    data-{{ controller }}-target="field"
                    data-action="change->{{ controller }}#commitTyped keydown.enter->{{ controller }}#commitTyped:prevent keydown.up->{{ controller }}#stepUp:prevent keydown.down->{{ controller }}#stepDown:prevent"

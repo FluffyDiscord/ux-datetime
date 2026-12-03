@@ -142,6 +142,17 @@ $builder->add('deliveredOn', DatePickerType::class, [
 ]);
 ```
 
+`attr.placeholder` replaces the format hint in a date, date-time or time field, translated like any form placeholder. Use it to show the value an empty field stands for:
+
+```php
+$builder->add('expiresOn', DatePickerType::class, [
+    'required' => false,
+    'attr' => ['placeholder' => '3. 12. 2027'],
+]);
+```
+
+A range keeps its "from" and "to" hints.
+
 ### Date range
 
 `DateRangePickerType` has two `DatePickerType` children, `from` and `to`, and renders them as one field with a two-month calendar. Its data is `['from' => ..., 'to' => ...]`.
@@ -441,7 +452,7 @@ The form theme renders `<twig:UxDatetime:Picker>`. Use it directly for a field o
 />
 ```
 
-Props: `inputs` (one = single date, two = range; each `{name, value, attr}`, `attr` optional), `withTime`, `presets`, `timezone`, `submitOnApply`, `fieldId`, `required`, `disabled`, `invalid`, `min`, `max`, `allowedDates` (list of `Y-m-d`), `periodButtons`, `testid`. The time field is `<twig:UxDatetime:Time input="{{ {name: 'at', value: at} }}" stepMinutes="{{ 30 }}"/>`, and its `input` takes an `attr` key too.
+Props: `inputs` (one = single date, two = range; each `{name, value, attr}`, `attr` optional), `withTime`, `presets`, `timezone`, `submitOnApply`, `placeholder` (single date only), `fieldId`, `required`, `disabled`, `invalid`, `min`, `max`, `allowedDates` (list of `Y-m-d`), `periodButtons`, `testid`. The time field is `<twig:UxDatetime:Time input="{{ {name: 'at', value: at} }}" stepMinutes="{{ 30 }}"/>`. Its `input` takes an `attr` key too, and it takes `placeholder` as well.
 
 ## Theming
 

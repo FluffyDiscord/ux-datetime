@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1
+
+Nothing to change on upgrade.
+
+### Added
+
+- `attr.placeholder` on a date, date-time or time form type replaces the format hint in its text field. The `Picker` and `Time` components take it as a `placeholder` prop.
+
 ## 0.2.0
 
 Nothing to change on upgrade. Existing options and markup work as before.
