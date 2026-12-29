@@ -65,7 +65,7 @@ class FieldConstraints
 
         $constraints = [];
         foreach ($metadata->getPropertyMetadata($property) as $propertyMetadata) {
-            array_push($constraints, ...$propertyMetadata->getConstraints());
+            array_push($constraints, ...array_values($propertyMetadata->getConstraints()));
         }
 
         return $constraints;
