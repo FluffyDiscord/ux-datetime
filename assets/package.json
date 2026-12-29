@@ -51,6 +51,7 @@
         "@hotwired/stimulus": "^3.2.2",
         "@types/luxon": "^3.4.2",
         "any-date-parser": "^2.2.4",
+        "jsdom": "^27.0.0",
         "luxon": "^3.7.2",
         "typescript": "^5.9.0",
         "vitest": "^4.1.0"

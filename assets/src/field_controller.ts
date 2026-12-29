@@ -30,14 +30,17 @@ export default abstract class FieldController extends Controller<HTMLElement> {
             return;
         }
 
-        const invalidField = this.fieldTargets.find((field) => !field.checkValidity());
+        const isCheckedByServer = form.noValidate || event.submitter?.hasAttribute('formnovalidate') === true;
+        const invalidField = this.fieldTargets.find(
+            (field) => !field.checkValidity() && (!isCheckedByServer || field.validity.customError),
+        );
         if (invalidField === undefined) {
             return;
         }
 
         event.preventDefault();
         event.stopImmediatePropagation();
-        invalidField.focus();
+        invalidField.reportValidity();
     }
 
     protected abstract syncFromInputs(): void;

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.2
+
+Nothing to change on upgrade.
+
+### Fixed
+
+- A field with invalid text says why it blocks the submit, also in a form with `novalidate` and outside of its `<form>`. Before, the form did nothing.
+- An empty `required` field no longer blocks a form with `novalidate` or a button with `formnovalidate`. The server checks it there.
+
 ## 0.2.1
 
 Nothing to change on upgrade.

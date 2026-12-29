@@ -18,13 +18,14 @@ export default class FieldController extends Controller {
         if (!sitsInsideForm && !submitsWithForm) {
             return;
         }
-        const invalidField = this.fieldTargets.find((field) => !field.checkValidity());
+        const isCheckedByServer = form.noValidate || event.submitter?.hasAttribute('formnovalidate') === true;
+        const invalidField = this.fieldTargets.find((field) => !field.checkValidity() && (!isCheckedByServer || field.validity.customError));
         if (invalidField === undefined) {
             return;
         }
         event.preventDefault();
         event.stopImmediatePropagation();
-        invalidField.focus();
+        invalidField.reportValidity();
     }
     get locale() {
         const locale = this.localeValue || document.documentElement.lang || FALLBACK_LOCALE;

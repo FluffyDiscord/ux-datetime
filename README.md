@@ -340,7 +340,7 @@ $builder->add('deliveredOn', DatePickerType::class, [
 ]);
 ```
 
-A `form` attribute in `attr` goes to the hidden inputs too. A field rendered outside its `<form>` then still submits with it, and still blocks that form's submit while its text is invalid:
+A `form` attribute in `attr` goes to the hidden inputs too. A field rendered outside its `<form>` then still submits with it, and still blocks that form's submit while its text is invalid. The browser shows the reason at the field:
 
 ```twig
 {{ form_widget(filters.period, {attr: {form: 'filters'}}) }}
