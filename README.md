@@ -548,7 +548,8 @@ They follow the framework's dark mode, because the variables resolve on the pick
 | Arrows | calendar | previous / next day, same day previous / next week |
 | Page Up / Page Down | calendar | same day previous / next month |
 | Home / End | calendar | first / last day of the week |
-| Enter | date field | applies the typed text and closes |
+| Enter | date field, open calendar | applies the typed text and closes |
+| Enter | date field, closed calendar; time field | applies the typed text and submits the form |
 | Enter / Space | calendar | picks the day |
 | Esc | anywhere in the picker | closes and puts focus back on the field |
 | Up / Down | time field | ± 15 minutes |

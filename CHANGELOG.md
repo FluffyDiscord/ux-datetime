@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.3
+
+Nothing to change on upgrade.
+
+### Fixed
+
+- Enter in a time field, or in a date field with a closed calendar, submits the form like in any other text field. Before, it never did. With an open calendar, Enter still applies the typed date and closes the calendar.
+
 ## 0.2.2
 
 Nothing to change on upgrade.

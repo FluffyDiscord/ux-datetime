@@ -56,7 +56,7 @@
                        data-invalid-message="{{ 'invalid.date'|trans({}, 'ux_datetime') }}"
                        data-unavailable-message="{{ 'invalid.unavailable'|trans({}, 'ux_datetime') }}"
                        data-{{ controller }}-target="field"
-                       data-action="focus->{{ controller }}#open click->{{ controller }}#open change->{{ controller }}#commitTyped keydown.enter->{{ controller }}#applyTyped:prevent keydown.down->{{ controller }}#focusCalendar:prevent"
+                       data-action="focus->{{ controller }}#open click->{{ controller }}#open change->{{ controller }}#commitTyped keydown.enter->{{ controller }}#confirmTyped keydown.down->{{ controller }}#focusCalendar:prevent"
                        data-testid="{{ testid }}-input-{{ loop.index }}">
             {%- endfor %}
             {%- if hasPeriodButtons %}

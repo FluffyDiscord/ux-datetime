@@ -38,6 +38,7 @@ export default class PickerController extends FieldController {
     applyPreset(event: Event): void;
     clear(): void;
     commitTyped(event: Event): void;
+    confirmTyped(event: KeyboardEvent): void;
     applyTyped(event: Event): void;
     protected syncFromInputs(): void;
 }

@@ -26,7 +26,7 @@
                    placeholder="{{ placeholder ?? 'placeholder.time'|trans({}, 'ux_datetime') }}"
                    data-invalid-message="{{ 'invalid.time'|trans({}, 'ux_datetime') }}"
                    data-{{ controller }}-target="field"
-                   data-action="change->{{ controller }}#commitTyped keydown.enter->{{ controller }}#commitTyped:prevent keydown.up->{{ controller }}#stepUp:prevent keydown.down->{{ controller }}#stepDown:prevent"
+                   data-action="change->{{ controller }}#commitTyped keydown.enter->{{ controller }}#commitTyped keydown.up->{{ controller }}#stepUp:prevent keydown.down->{{ controller }}#stepDown:prevent"
                    data-testid="{{ testid }}-input-1">
         </div>
     </div>

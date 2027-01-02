@@ -181,6 +181,13 @@ export default class PickerController extends FieldController {
             this.#renderCalendar();
         }
     }
+    confirmTyped(event) {
+        const submitsWithForm = this.popoverTarget.hidden && !this.submitOnApplyValue;
+        if (!submitsWithForm) {
+            event.preventDefault();
+        }
+        this.applyTyped(event);
+    }
     applyTyped(event) {
         const isValid = this.#commitField(event.target);
         if (!isValid) {

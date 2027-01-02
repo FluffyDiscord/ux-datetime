@@ -244,6 +244,15 @@ export default class PickerController extends FieldController {
         }
     }
 
+    confirmTyped(event: KeyboardEvent): void {
+        const submitsWithForm = this.popoverTarget.hidden && !this.submitOnApplyValue;
+        if (!submitsWithForm) {
+            event.preventDefault();
+        }
+
+        this.applyTyped(event);
+    }
+
     applyTyped(event: Event): void {
         const isValid = this.#commitField(event.target as HTMLInputElement);
         if (!isValid) {
